@@ -1,0 +1,12 @@
+# Apache Superset for visualizations
+apache-superset
+
+# DuckDB for querying Parquet files from S3
+duckdb
+duckdb-engine
+
+# Production server
+gunicorn
+
+# Environment variables
+python-dotenv
