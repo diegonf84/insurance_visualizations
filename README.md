@@ -13,12 +13,10 @@ This project provides visualization layer for aggregated insurance market data:
 ## Architecture
 
 ```
-S3 Bucket (insurance-viz-data)
-  ├── fact_primas_ramo.parquet
-  ├── fact_primas_subramo.parquet
-  ├── fact_financial.parquet
-  ├── dim_periodos.parquet
-  └── dim_companies.parquet
+S3 Bucket (insurance-visualization-proyect/parquet/)
+  ├── ramos_historico.parquet
+  ├── subramos_historico.parquet
+  └── otros_conceptos_historico.parquet
         ↓
   DuckDB queries S3 URLs
         ↓
@@ -27,48 +25,47 @@ S3 Bucket (insurance-viz-data)
 
 ## Data Tables
 
-- **fact_primas_ramo**: Operational data by company-period-ramo (~30K rows)
-- **fact_primas_subramo**: Detailed breakdown by subramo (~80K rows)
-- **fact_financial**: Financial/patrimonial data (~2K rows)
-- **dim_periodos**: Period catalog (20 quarters)
-- **dim_companies**: Company names with historical snapshots
+- **ramos_historico**: Operational data by company-period-ramo (5 years of history)
+- **subramos_historico**: Detailed breakdown by subramo (5 years of history)
+- **otros_conceptos_historico**: Financial/patrimonial data by company-period (5 years of history)
 
-## Setup
+## Quick Start
 
-See `VISUALIZATION_ARCHITECTURE_PLAN.md` for complete architecture details.
+### 1. Configure AWS credentials
 
-### Prerequisites
+Edit `.env` file with your AWS credentials (see `SETUP.md` for details)
 
-- Python 3.12+
-- Docker (for local Superset development)
-- AWS S3 bucket with Parquet files
-
-### Installation
+### 2. Start Superset with Docker
 
 ```bash
-# Install dependencies
-uv pip install -r requirements.txt
-
-# Or using pip
-pip install -r requirements.txt
+docker-compose up -d
 ```
 
-## Superset Deployment
+### 3. Access Superset
 
-### Local (Docker)
-```bash
-docker-compose up
-```
+Open http://localhost:8088 in your browser
 
-### Cloud (Render)
-See deployment instructions in `VISUALIZATION_ARCHITECTURE_PLAN.md`
+**Default login:**
+- Username: `admin`
+- Password: `admin`
+
+### 4. Create datasets and dashboards
+
+See complete setup instructions in **`SETUP.md`**
+
+## Documentation
+
+- **`SETUP.md`** - Step-by-step Superset setup and configuration
+- **`VISUALIZATION_ARCHITECTURE_PLAN.md`** - Complete architecture and design details
 
 ## Project Status
 
 - ✅ Architecture designed
-- ⏳ Parquet ETL (in private repo)
-- ⏳ Superset deployment
+- ✅ Parquet files generated and uploaded to S3
+- ✅ Docker setup for local Superset development
+- ⏳ Dataset configuration in Superset
 - ⏳ Dashboard development
+- ⏳ Production deployment to Render
 
 ## Documentation
 

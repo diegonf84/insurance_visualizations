@@ -1,0 +1,30 @@
+services:
+  superset:
+    image: apache/superset:latest
+    container_name: insurance-superset
+    user: root
+    ports:
+      - "8088:8088"
+    environment:
+      - SUPERSET_SECRET_KEY=${SUPERSET_SECRET_KEY:-your-secret-key-change-this}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - AWS_REGION=${AWS_REGION:-us-east-2}
+      - S3_BUCKET=${S3_BUCKET:-insurance-visualization-proyect}
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+      - superset_data:/app/superset_home
+    command:
+      - /bin/sh
+      - -c
+      - |
+        /usr/local/bin/pip install --target /app/.venv/lib/python3.10/site-packages duckdb duckdb-engine
+        superset db upgrade
+        superset fab create-admin --username admin --firstname Admin --lastname User --email admin@insurance.local --password admin || true
+        superset init
+        gunicorn --bind 0.0.0.0:8088 --workers 4 --timeout 120 --reload superset.app:create_app\(\)
+    restart: unless-stopped
+
+volumes:
+  superset_data:
+    driver: local
